@@ -1,0 +1,62 @@
+/* A4 resume sheet. Shared structure, then one block per template. */
+.sheet {
+  width: 210mm; min-height: 297mm; background: #fff; color: #1b1f2a;
+  padding: 16mm 16mm 18mm; font-size: 10pt; line-height: 1.5; text-align: left;
+  overflow-wrap: anywhere;
+}
+.sheet h1, .sheet h2, .sheet p, .sheet ul { margin: 0; }
+.r-name { line-height: 1.1; }
+.r-placeholder { color: #b6bac8; }
+.r-contact { display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: 9.5pt; color: #4b5163; }
+.r-section { margin-top: 15px; }
+.r-heading { break-after: avoid; }
+.r-entry { margin-top: 9px; break-inside: avoid; }
+.r-entry:first-of-type { margin-top: 0; }
+.r-row { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+.r-row strong { font-weight: 650; }
+.r-date { flex: none; font-size: 9.5pt; color: #5a6072; }
+.r-sub { font-size: 9.5pt; color: #4b5163; display: flex; justify-content: space-between; gap: 16px; }
+.r-text { margin-top: 3px; }
+.r-bullets { margin-top: 3px; padding-left: 16px; }
+.r-bullets li { margin-top: 1px; }
+.r-skill-row { display: flex; gap: 10px; align-items: baseline; margin-top: 4px; }
+.r-skill-row:first-of-type { margin-top: 0; }
+.r-skill-label { flex: none; min-width: 78px; font-weight: 650; font-size: 9.5pt; }
+.r-skill-list { display: flex; flex-wrap: wrap; gap: 4px 6px; }
+
+/* Modern Professional */
+.sheet-modern { font-family: "Geist Variable", "Segoe UI", Arial, sans-serif; }
+.sheet-modern .r-header { padding-bottom: 12px; border-bottom: 3px solid #5b53e6; }
+.sheet-modern .r-name { font-size: 27pt; font-weight: 700; letter-spacing: -0.03em; color: #14172a; }
+.sheet-modern .r-contact { margin-top: 6px; }
+.sheet-modern .r-links { margin-top: 1px; color: #3d3bb5; }
+.sheet-modern .r-heading { font-size: 10pt; font-weight: 700; color: #4a43d6; letter-spacing: 0.01em; padding-bottom: 3px; border-bottom: 1px solid #e3e4ef; margin-bottom: 7px; }
+.sheet-modern .r-chip { padding: 1px 8px; border-radius: 4px; background: #efeefd; color: #2d2a8f; font-size: 9pt; }
+.sheet-modern .r-tech { color: #4a43d6; }
+
+/* Classic Professional */
+.sheet-classic { font-family: "Source Serif 4 Variable", Georgia, "Times New Roman", serif; font-size: 10.5pt; line-height: 1.45; color: #111; }
+.sheet-classic .r-header { text-align: center; padding-bottom: 8px; }
+.sheet-classic .r-name { font-size: 25pt; font-weight: 600; letter-spacing: 0.01em; }
+.sheet-classic .r-contact { justify-content: center; margin-top: 5px; color: #333; font-size: 10pt; }
+.sheet-classic .r-heading { font-size: 9.5pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; padding-bottom: 2px; border-bottom: 1px solid #111; margin-bottom: 7px; }
+.sheet-classic .r-date, .sheet-classic .r-sub { color: #333; }
+.sheet-classic .r-sub { font-style: italic; }
+.sheet-classic .r-skill-list { display: block; }
+.sheet-classic .r-chip:not(:last-child)::after { content: ","; }
+
+/* Print: only the resume leaves the browser, on A4 pages. */
+@page { size: A4; margin: 14mm; }
+@media print {
+  :root { color-scheme: light !important; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  html, body, #root { height: auto !important; background: #fff !important; }
+  .no-print, .sidebar, .topbar, .scrim, .builder-bar, .view-toggle, .editor, .preview-toolbar, .toast-stack { display: none !important; }
+  .shell, .main, .content-builder, .builder, .builder-body, .preview-pane, .preview-scroll {
+    display: block !important; height: auto !important; overflow: visible !important;
+    padding: 0 !important; margin: 0 !important; border: 0 !important; background: #fff !important;
+  }
+  .preview-pane.is-hidden { display: block !important; }
+  .sheet-frame { zoom: 1 !important; width: auto !important; margin: 0 !important; box-shadow: none !important; }
+  .sheet { width: auto; min-height: 0; padding: 0; box-shadow: none; }
+}
